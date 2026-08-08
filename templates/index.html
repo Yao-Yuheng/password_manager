@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Password Vault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="bg-shape bg-a"></div>
+  <div class="bg-shape bg-b"></div>
+
+  <main class="container">
+    <section class="card hero">
+      <h1>Local Password Vault</h1>
+      <p>Passwords are encrypted with AES-GCM and only decrypted on your local machine.</p>
+      <div id="status" class="status">Loading status...</div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Vault Access</h2>
+        <form id="initForm">
+          <label for="initMaster">Initialize Master Password</label>
+          <input id="initMaster" type="password" minlength="8" required>
+          <button type="submit">Initialize Vault</button>
+        </form>
+
+        <form id="unlockForm">
+          <label for="unlockMaster">Unlock Vault</label>
+          <input id="unlockMaster" type="password" required>
+          <button type="submit">Unlock</button>
+        </form>
+
+        <button id="lockBtn" class="secondary">Lock Vault</button>
+      </div>
+
+      <div class="card">
+        <h2>Add Entry</h2>
+        <form id="entryForm">
+          <label for="service">Service</label>
+          <input id="service" type="text" required>
+
+          <label for="username">Username</label>
+          <input id="username" type="text" required>
+
+          <label for="password">Password</label>
+          <input id="password" type="password" required>
+
+          <label for="notes">Notes</label>
+          <textarea id="notes" rows="3"></textarea>
+
+          <button type="submit">Save Entry</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Entries</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Service</th>
+            <th>Username</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="entriesBody"></tbody>
+      </table>
+    </section>
+
+    <section class="card hidden" id="detailCard">
+      <h2>Entry Details</h2>
+      <pre id="entryDetail"></pre>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
